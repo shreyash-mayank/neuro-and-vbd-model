@@ -1,0 +1,30 @@
+{
+  "id2label": {
+    "0": "epilepsy",
+    "1": "migraine",
+    "2": "stroke",
+    "3": "diabetic_neuropathy",
+    "4": "dementia",
+    "5": "parkinsons",
+    "6": "dengue",
+    "7": "malaria",
+    "8": "kala_azar",
+    "9": "chikungunya",
+    "10": "japanese_encephalitis",
+    "11": "scrub_typhus"
+  },
+  "label2id": {
+    "epilepsy": 0,
+    "migraine": 1,
+    "stroke": 2,
+    "diabetic_neuropathy": 3,
+    "dementia": 4,
+    "parkinsons": 5,
+    "dengue": 6,
+    "malaria": 7,
+    "kala_azar": 8,
+    "chikungunya": 9,
+    "japanese_encephalitis": 10,
+    "scrub_typhus": 11
+  }
+}

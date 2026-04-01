@@ -1,0 +1,177 @@
+﻿============================================================
+STEP 5 � TRAINING PHASE 1
+============================================================
+
+[1/7] Loading dataset...
+  File     : data\healthai_scraped_dataset_12000.csv
+  Shape    : (12000, 3)
+  Text col : 'input_text'
+  Label col: 'label'
+  Records  : 12,000
+  Diseases : 12
+
+[2/7] Splitting data 70/15/15...
+  Train : 8,400
+  Val   : 1,800
+  Test  : 1,800
+
+[3/7] Loading tokenizer...
+cmd : Warning: You 
+are sending 
+unauthenticated 
+requests to the HF 
+Hub. Please set a 
+HF_TOKEN to enable 
+higher rate limits 
+and faster downloads.
+At line:1 char:1
++ cmd /c python -u 
+step5_train_phase1.py 
+> step5_final_output.t
+xt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~
+    + CategoryInfo    
+          : NotSpeci  
+  fied: (Warning: Y   
+ ou ar...ster down    
+loads.:String) []    
+, RemoteException
+    + FullyQualifiedE 
+   rrorId : NativeCo  
+  mmandError
+ 
+  Tokenizer: emilyalsentzer/Bio_ClinicalBERT
+  Sample input_ids shape: torch.Size([1, 128])
+
+[4/7] Building DataLoaders...
+  Train batches : 263
+  Val   batches : 57
+
+[5/7] Loading Bio_ClinicalBERT and freezing BERT layers...
+
+Loading weights:   
+0%|          | 0/199 
+[00:00<?, ?it/s]
+Loading weights: 
+100%|##########| 
+199/199 [00:00<00:00, 
+19543.56it/s]
+[1mBertForSequenceCla
+ssification LOAD 
+REPORT[0m from: emily
+alsentzer/Bio_Clinical
+BERT
+Key                   
+                     
+| Status     | 
+----------------------
+---------------------+
+------------+-
+cls.seq_relationship.w
+eight                
+| UNEXPECTED | 
+cls.predictions.bias  
+                     
+| UNEXPECTED | 
+cls.predictions.transf
+orm.LayerNorm.weight 
+| UNEXPECTED | 
+cls.predictions.decode
+r.weight             
+| UNEXPECTED | 
+cls.predictions.transf
+orm.LayerNorm.bias   
+| UNEXPECTED | 
+cls.predictions.transf
+orm.dense.bias       
+| UNEXPECTED | 
+cls.predictions.transf
+orm.dense.weight     
+| UNEXPECTED | 
+cls.seq_relationship.b
+ias                  
+| UNEXPECTED | 
+classifier.bias       
+                     
+| MISSING    | 
+classifier.weight     
+                     
+| MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be 
+ignored when loading 
+from different 
+task/architecture; 
+not ok if you expect 
+identical arch.
+- MISSING:	those 
+params were newly 
+initialized because 
+missing from the 
+checkpoint. Consider 
+training on your 
+downstream task.
+  Total params    : 108,319,500
+  Trainable (head): 9,228  (0.01%)
+  BERT frozen     : YES
+  Device          : cpu
+
+  Class weights (top 6 shown):
+    epilepsy                  1.130 <-- neuro boost
+    migraine                  1.130 <-- neuro boost
+    stroke                    1.130 <-- neuro boost
+    diabetic_neuropathy       1.130 <-- neuro boost
+    dementia                  1.130 <-- neuro boost
+    parkinsons                1.130 <-- neuro boost
+    dengue                    0.870
+    malaria                   0.870
+    kala_azar                 0.870
+    chikungunya               0.870
+    japanese_encephalitis     0.870
+    scrub_typhus              0.870
+
+[6/7] Training Phase 1 � 3 epochs...
+  LR           : 0.002
+  Total steps  : 789
+  Warmup steps : 78
+------------------------------------------------------------
+  Epoch 1/3  Step  50/263  Loss: 2.4583  Time: 489s
+  Epoch 1/3  Step 100/263  Loss: 2.3483  Time: 977s
+  Epoch 1/3  Step 150/263  Loss: 2.2072  Time: 1468s
+  Epoch 1/3  Step 200/263  Loss: 2.0816  Time: 1949s
+  Epoch 1/3  Step 250/263  Loss: 1.9733  Time: 2439s
+Traceback (most 
+recent call last):
+  File "C:\Users\BIT\D
+esktop\icmr model\step
+5_train_phase1.py", 
+line 324, in <module>
+    print(f"\n  
+\u2500\u2500 Epoch {ep
+och}/{PHASE1_EPOCHS} 
+\u2500\u2500")
+  File "C:\Program Fil
+es\WindowsApps\PythonS
+oftwareFoundation.Pyth
+on.3.12_3.12.2800.0_x6
+4__qbz5n2kfra8p0\Lib\e
+ncodings\cp1252.py", 
+line 19, in encode
+    return codecs.char
+map_encode(input,self.
+errors,encoding_table)
+[0]
+           ^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 
+'charmap' codec can't 
+encode characters in 
+position 4-5: 
+character maps to 
+<undefined>
+  Epoch 1/3  Step 263/263  Loss: 1.9510  Time: 2561s

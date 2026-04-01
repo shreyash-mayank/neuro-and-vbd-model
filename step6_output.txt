@@ -1,0 +1,41 @@
+============================================================
+STEP 6 -- TRAINING PHASE 2 (FULL FINE-TUNING)
+============================================================
+  Dataset  : data\healthai_scraped_dataset_12000.csv
+  Train    : 8,400
+  Val      : 1,800
+
+[2/6] Building DataLoaders...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[3/6] Loading model and Phase 1 weights...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19651.23it/s]
+[1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+classifier.weight                          | MISSING    | 
+classifier.bias                            | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  [OK] Loading weights from checkpoints\phase1_best.pt
+  Total params    : 108,319,500
+  BERT unfrozen   : YES
+
+[5/6] Training Phase 2 -- 5 epochs...
+  LR           : 2e-05
+------------------------------------------------------------
+  Epoch 1/5 Step  50/263 Loss: 0.6127 Time: 2365sforrtl: error (200): program aborting due to window-CLOSE event
+Image              PC                Routine            Line        Source             
+KERNELBASE.dll     00007FFF1D95B99D  Unknown               Unknown  Unknown
+KERNEL32.DLL       00007FFF1E44E8D7  Unknown               Unknown  Unknown
+ntdll.dll          00007FFF201AC53C  Unknown               Unknown  Unknown

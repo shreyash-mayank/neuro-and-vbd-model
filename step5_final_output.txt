@@ -1,0 +1,107 @@
+============================================================
+STEP 5 -- TRAINING PHASE 1
+============================================================
+
+[1/7] Loading dataset...
+  File     : data\healthai_scraped_dataset_12000.csv
+  Shape    : (12000, 3)
+  Text col : 'input_text'
+  Label col: 'label'
+  Records  : 12,000
+  Diseases : 12
+
+[2/7] Splitting data 70/15/15...
+  Train : 8,400
+  Val   : 1,800
+  Test  : 1,800
+
+[3/7] Loading tokenizer...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  Tokenizer: emilyalsentzer/Bio_ClinicalBERT
+  Sample input_ids shape: torch.Size([1, 128])
+
+[4/7] Building DataLoaders...
+  Train batches : 263
+  Val   batches : 57
+
+[5/7] Loading Bio_ClinicalBERT and freezing BERT layers...
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16948.58it/s]
+[1mBertForSequenceClassification LOAD REPORT[0m from: emilyalsentzer/Bio_ClinicalBERT
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  Total params    : 108,319,500
+  Trainable (head): 9,228  (0.01%)
+  BERT frozen     : YES
+  Device          : cpu
+
+  Class weights (top 6 shown):
+    epilepsy                  1.130 <-- neuro boost
+    migraine                  1.130 <-- neuro boost
+    stroke                    1.130 <-- neuro boost
+    diabetic_neuropathy       1.130 <-- neuro boost
+    dementia                  1.130 <-- neuro boost
+    parkinsons                1.130 <-- neuro boost
+    dengue                    0.870
+    malaria                   0.870
+    kala_azar                 0.870
+    chikungunya               0.870
+    japanese_encephalitis     0.870
+    scrub_typhus              0.870
+
+[6/7] Training Phase 1 -- 3 epochs...
+  LR           : 0.002
+  Total steps  : 789
+  Warmup steps : 78
+------------------------------------------------------------
+  Epoch 1/3  Step  50/263  Loss: 2.4583  Time: 502s  Epoch 1/3  Step 100/263  Loss: 2.3483  Time: 1004s  Epoch 1/3  Step 150/263  Loss: 2.2072  Time: 1497s  Epoch 1/3  Step 200/263  Loss: 2.0816  Time: 1978s  Epoch 1/3  Step 250/263  Loss: 1.9733  Time: 2843s  Epoch 1/3  Step 263/263  Loss: 1.9510  Time: 2973s
+  -- Epoch 1/3 --
+     Train Loss : 1.9510
+     Val   Loss : 1.3986
+     Val   Acc  : 67.50%
+     [OK] Best model saved (val_acc=67.50%)
+  Epoch 2/3  Step  50/263  Loss: 1.3881  Time: 478s  Epoch 2/3  Step 100/263  Loss: 1.3333  Time: 3219s  Epoch 2/3  Step 150/263  Loss: 1.2930  Time: 3725s  Epoch 2/3  Step 200/263  Loss: 1.2600  Time: 4231s  Epoch 2/3  Step 250/263  Loss: 1.2266  Time: 4734s  Epoch 2/3  Step 263/263  Loss: 1.2220  Time: 4860s
+  -- Epoch 2/3 --
+     Train Loss : 1.2220
+     Val   Loss : 1.0461
+     Val   Acc  : 78.44%
+     [OK] Best model saved (val_acc=78.44%)
+  Epoch 3/3  Step  50/263  Loss: 1.0666  Time: 504s  Epoch 3/3  Step 100/263  Loss: 1.0543  Time: 1008s  Epoch 3/3  Step 150/263  Loss: 1.0375  Time: 1513s  Epoch 3/3  Step 200/263  Loss: 1.0213  Time: 2018s  Epoch 3/3  Step 250/263  Loss: 1.0143  Time: 2518s  Epoch 3/3  Step 263/263  Loss: 1.0136  Time: 2644s
+  -- Epoch 3/3 --
+     Train Loss : 1.0136
+     Val   Loss : 0.9579
+     Val   Acc  : 82.67%
+     [OK] Best model saved (val_acc=82.67%)
+------------------------------------------------------------
+
+[7/7] Saving artifacts...
+  Tokenizer  -> checkpoints/tokenizer/
+  Best model -> checkpoints/phase1_best.pt
+  History    -> checkpoints/phase1_history.json
+  Label map  -> checkpoints/label_map.json
+
+============================================================
+STEP 5 COMPLETE
+  Epochs trained : 3
+  Best Val Acc   : 82.67%
+  Phase 1 Note   : BERT was fully FROZEN -- only the
+                   classifier head was trained.
+  Expected range : 40-70% val acc at this stage.
+                   Phase 2 full fine-tuning will
+                   push this to 85-95%+.
+============================================================
+
+Paste the output above here and we move to Step 6 -- Phase 2 Full Fine-tuning.

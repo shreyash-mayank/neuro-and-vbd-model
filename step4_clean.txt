@@ -1,0 +1,175 @@
+﻿cmd : Warning: You are 
+sending unauthenticated 
+requests to the HF Hub. 
+Please set a HF_TOKEN to 
+enable higher rate limits 
+and faster downloads.
+At line:1 char:1
++ cmd /c python 
+step4_model_setup.py > 
+step4_output.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo        
+      : NotSpeci    fied: 
+(Warning: Y    ou 
+ar...ster down    
+loads.:String) []    , 
+RemoteException
+    + FullyQualifiedE    
+rrorId : NativeCo    
+mmandError
+ 
+============================================================
+HEALTHAI � STEP 4: Model Setup + DataLoaders
+============================================================
+
+Device : cpu
+Running on CPU � training will be slower but will work.
+
+--- PART A: Bio_ClinicalBERT ---
+
+[1/10] Loading tokenizer from 'emilyalsentzer/Bio_ClinicalBERT'...
+       (First run downloads ~440 MB � please wait)
+       Tokenizer loaded. Vocab size: 28,996
+
+[2/10] Tokenization demo:
+       Original : Patient has NS1 antigen positive, platelet 42000, retro-orbital pain.
+       Tokens   : ['[CLS]', 'patient', 'has', 'n', '##s', '##1', 'anti', '##gen', 'positive', ',', 'plate', '##let', '420', '##00', ',', 're', '##tro', '-', 'orbital', 'pain', '.', '[SEP]']
+       Input IDs shape : torch.Size([1, 128])
+       (128 token IDs � real words + [PAD] to fill to 128)
+
+[3/10] Loading Bio_ClinicalBERT model...
+       Adding classification head: 768 hidden -> 12 disease classes
+
+Loading weights:   0%|    
+      | 0/199 [00:00<?, 
+?it/s]
+Loading weights: 
+100%|##########| 199/199 
+[00:00<00:00, 
+10856.04it/s]
+[1mBertForSequenceClassif
+ication LOAD REPORT[0m 
+from: emilyalsentzer/Bio_C
+linicalBERT
+Key                       
+                 | Status 
+    | 
+--------------------------
+-----------------+--------
+----+-
+cls.predictions.transform.
+LayerNorm.bias   | 
+UNEXPECTED | 
+cls.predictions.transform.
+LayerNorm.weight | 
+UNEXPECTED | 
+cls.predictions.bias      
+                 | 
+UNEXPECTED | 
+cls.predictions.decoder.we
+ight             | 
+UNEXPECTED | 
+cls.predictions.transform.
+dense.bias       | 
+UNEXPECTED | 
+cls.seq_relationship.weigh
+t                | 
+UNEXPECTED | 
+cls.seq_relationship.bias 
+                 | 
+UNEXPECTED | 
+cls.predictions.transform.
+dense.weight     | 
+UNEXPECTED | 
+classifier.weight         
+                 | 
+MISSING    | 
+classifier.bias           
+                 | 
+MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be 
+ignored when loading from 
+different 
+task/architecture; not ok 
+if you expect identical 
+arch.
+- MISSING:	those params 
+were newly initialized 
+because missing from the 
+checkpoint. Consider 
+training on your 
+downstream task.
+       Total parameters     : 108,319,500
+       Trainable parameters : 108,319,500
+       Model on device      : cpu
+
+--- PART B: DataLoaders ---
+
+[4/10] Loading train / val / test splits...
+       Train : 8,400
+       Val   : 1,800
+       Test  : 1,800
+
+[5/10] Creating DiseaseDataset...
+       DiseaseDataset created for all 3 splits.
+
+[6/10] Creating DataLoaders (batch_size={BATCH_SIZE})...
+       Train batches : 263
+       Val batches   : 57
+       Test batches  : 57
+       Each batch    : 32 records
+       Num workers   : 0
+
+[7/10] Verifying one batch from train_dl...
+       input_ids shape      : torch.Size([32, 128])
+       attention_mask shape : torch.Size([32, 128])
+       label shape          : torch.Size([32])
+       Labels in batch      : [8, 3, 6, 6, 3, 8, 8, 1]...
+       Batch OK � shapes match BERT expectations.
+
+--- PART C: Class Weights ---
+
+[8/10] Computing class weights...
+
+[9/10] Applying neurological priority boost (+30%)...
+
+  Final class weights:
+  --- Neurological (boosted) ---
+  epilepsy                 : 1.1304
+  migraine                 : 1.1304
+  stroke                   : 1.1304
+  diabetic_neuropathy      : 1.1304
+  dementia                 : 1.1304
+  parkinsons               : 1.1304
+  --- Vector-borne ---
+  dengue                   : 0.8696
+  malaria                  : 0.8696
+  kala_azar                : 0.8696
+  chikungunya              : 0.8696
+  japanese_encephalitis    : 0.8696
+  scrub_typhus             : 0.8696
+
+[10/10] Saving setup to outputs/training_config.pt...
+       Saved: outputs/training_config.pt
+
+============================================================
+STEP 4 COMPLETE
+============================================================
+  Model        : emilyalsentzer/Bio_ClinicalBERT
+  Parameters   : 108,319,500
+  Device       : cpu
+  Batch size   : 32
+  Train batches: 263
+  Val batches  : 57
+  Test batches : 57
+
+What to carry to Step 5:
+  - Model, tokenizer, criterion, DataLoaders are all ready
+  - Training begins in the next step
+
+Tell me when done and we move to Step 5 � Training Phase 1.

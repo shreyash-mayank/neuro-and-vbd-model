@@ -1,0 +1,91 @@
+﻿============================================================
+HEALTHAI � STEP 3: TF-IDF Profiler
+============================================================
+
+[1/7] Loading dataset...
+      Loaded 12,000 valid records
+
+[2/7] Splitting data (70% train / 15% val / 15% test)...
+      Train : 8,400 records  (used for TF-IDF fit)
+      Val   : 1,800 records  (used during training to monitor)
+      Test  : 1,800 records  (held out � never seen during training)
+      Saved: data/train.csv, data/val.csv, data/test.csv
+
+[3/7] Fitting TF-IDF vectorizer on TRAINING data only...
+      Building document-term matrix...
+      Document-term matrix shape : (8400, 8000)
+      Vocabulary size            : 8,000 unique terms
+      Matrix density             : 0.60%
+      (most cells are 0 � sparse matrix stored efficiently)
+
+[4/7] Building disease centroids (mean TF-IDF vector per disease)...
+      Built 12 centroids.
+      Each centroid shape : (1, 8000)
+
+[5/7] Top-5 signature words per disease (highest TF-IDF centroid weight):
+
+  --- Neurological diseases ---
+  epilepsy                 : levels, eeg, seizures, seizure, confusion
+  migraine                 : headache, sensitivity, aura, normal, visual aura
+  stroke                   : sudden, arm, ct, difficulty, infarct
+  diabetic_neuropathy      : feet, reduced, neuropathy, pain legs, sensation
+  dementia                 : changes, atrophy, amyloid, difficulty, excluded
+  parkinsons               : tremor, asymmetric, asymmetric onset, gait, bradykinesia
+
+  --- Vector-borne diseases ---
+  dengue                   : pain, positive day, day, positive, tourniquet
+  malaria                  : rdt, smear, positive, chills, smear positive
+  kala_azar                : test positive, haemoglobin, test, anaemia, iii
+  chikungunya              : joint, chikungunya, pain, joint pain, chikungunya positive
+  japanese_encephalitis    : je, csf, encephalitis, thalamic, igm
+  scrub_typhus             : eschar, positive, felix oxk, weil felix, felix
+
+[6/7] Live test � cosine similarity for sample queries:
+
+  Query : "fever and headache"
+  Note  : Generic � should score LOW for all diseases (no fingerprints)
+  Top 3 : [('migraine', 26.8), ('malaria', 12.7), ('scrub_typhus', 12.6)]
+  Result: MIGRAINE dominates at 26.8%
+
+  Query : "NS1 antigen positive platelet 42000 thrombocytopenia retro-orbital pain"
+  Note  : Dengue markers � should score HIGH for dengue only
+  Top 3 : [('dengue', 47.4), ('chikungunya', 18.8), ('migraine', 10.1)]
+  Result: DENGUE dominates at 47.4%
+
+  Query : "blood smear vivax trophozoites RDT pLDH positive cyclic fever rigors"
+  Note  : Malaria markers � should score HIGH for malaria
+  Top 3 : [('malaria', 65.3), ('dengue', 6.2), ('scrub_typhus', 5.8)]
+  Result: MALARIA dominates at 65.3%
+
+  Query : "eschar axilla Weil-Felix OXK rural scrub typhus exposure"
+  Note  : Scrub typhus markers � should score HIGH for scrub typhus
+  Top 3 : [('scrub_typhus', 86.6), ('malaria', 2.4), ('japanese_encephalitis', 1.7)]
+  Result: SCRUB_TYPHUS dominates at 86.6%
+
+  Query : "seizures EEG spike wave levetiracetam AED subtherapeutic"
+  Note  : Epilepsy markers � should score HIGH for epilepsy
+  Top 3 : [('epilepsy', 87.0), ('japanese_encephalitis', 12.1), ('malaria', 0.9)]
+  Result: EPILEPSY dominates at 87.0%
+
+  Query : "sudden weakness aphasia CT haemorrhage MRI DWI infarct"
+  Note  : Stroke markers � should score HIGH for stroke
+  Top 3 : [('stroke', 62.9), ('japanese_encephalitis', 7.9), ('dementia', 7.6)]
+  Result: STROKE dominates at 62.9%
+
+[7/7] Saving profiler to disk...
+      Saved: profiler/tfidf_profiler.pkl  (1108 KB)
+
+============================================================
+STEP 3 COMPLETE
+============================================================
+  Train / Val / Test  : 8400 / 1800 / 1800
+  Vocabulary size     : 8,000 terms
+  Disease centroids   : 12 built
+  Profiler saved      : profiler/tfidf_profiler.pkl
+
+What to carry to Step 4:
+  - data/train.csv, data/val.csv, data/test.csv  (splits)
+  - profiler/tfidf_profiler.pkl                  (TF-IDF profiler)
+  - MAX_LEN = 128                                (from Step 2)
+
+Tell me when done and we move to Step 4.

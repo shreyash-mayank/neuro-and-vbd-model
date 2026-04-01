@@ -1,0 +1,3 @@
+MAX_LEN=64
+NUM_LABELS=12
+DATASET_PATH=data/healthai_scraped_dataset_12000.csv
